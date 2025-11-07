@@ -3,6 +3,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
 import Services from './components/Services';
+import Features from './components/Features';
 import Pricing from './components/Pricing';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -21,6 +22,7 @@ const App: React.FC = () => {
         </div>
         <Stats />
         <Services />
+        <Features />
         <Pricing />
         <Contact />
       </main>

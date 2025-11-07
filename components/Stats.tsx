@@ -13,10 +13,10 @@ const Stats: React.FC = () => {
           <div className="stats-scroller">
             {duplicatedStats.map((stat, index) => (
               <div key={index} className="flex flex-col items-center flex-shrink-0 w-64 text-center px-8">
-                <p className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-fuchsia-500 mb-2">
+                <p className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-fuchsia-500 mb-2">
                   {stat.value}
                 </p>
-                <p className="text-sm md:text-base text-gray-400 uppercase tracking-widest">{stat.label}</p>
+                <p className="text-xs md:text-sm text-gray-400 uppercase tracking-widest">{stat.label}</p>
               </div>
             ))}
           </div>

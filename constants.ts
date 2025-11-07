@@ -1,6 +1,11 @@
 import React from 'react';
-import { Service, Stat, PricingTier } from './types';
-import { CodeIcon, MobileIcon, DatabaseIcon, BrainIcon, ServerIcon, ChatIcon, LogoPlaceholder1, LogoPlaceholder2, LogoPlaceholder3, LogoPlaceholder4, LogoPlaceholder5 } from './components/IconComponents';
+import { Service, Stat, PricingTier, Testimonial } from './types';
+import { 
+    CodeIcon, MobileIcon, DatabaseIcon, BrainIcon, ServerIcon, ChatIcon, 
+    LogoPlaceholder1, LogoPlaceholder2, LogoPlaceholder3, LogoPlaceholder4, LogoPlaceholder5,
+    SarahLAvatar, MarkRAvatar, JaneDAvatar, 
+    InnovateCoLogo, FutureSysLogo, DataForgeLogo 
+} from './components/IconComponents';
 
 export const NAV_LINKS = ['Features', 'Pricing', 'Services', 'Contact'];
 
@@ -96,5 +101,29 @@ export const PRICING_DATA: PricingTier[] = [
       'On-site Training',
     ],
     isFeatured: false,
+  },
+];
+
+export const TESTIMONIALS_DATA: Testimonial[] = [
+  {
+    quote: "Waxon's solutions have revolutionized our workflow. The integration was seamless, and their support is top-notch. Our productivity has skyrocketed.",
+    name: 'Sarah L.',
+    role: 'CEO, InnovateCo',
+    avatar: React.createElement(SarahLAvatar),
+    logo: React.createElement(InnovateCoLogo),
+  },
+  {
+    quote: "The team at Waxon is exceptional. They delivered a custom enterprise solution that exceeded all our expectations. A true partner in innovation.",
+    name: 'Mark R.',
+    role: 'CTO, FutureSys',
+    avatar: React.createElement(MarkRAvatar),
+    logo: React.createElement(FutureSysLogo),
+  },
+  {
+    quote: "We've seen a tangible impact on our ROI since implementing their AI-driven analytics platform. The insights are invaluable for our strategic decisions.",
+    name: 'Jane D.',
+    role: 'Head of Data, DataForge',
+    avatar: React.createElement(JaneDAvatar),
+    logo: React.createElement(DataForgeLogo),
   },
 ];

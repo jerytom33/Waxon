@@ -19,3 +19,11 @@ export interface PricingTier {
   features: string[];
   isFeatured: boolean;
 }
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  avatar: React.ReactNode;
+  logo: React.ReactNode;
+}

@@ -26,8 +26,8 @@ const ServiceCard: React.FC<Service> = ({ icon, title, description }) => {
         <div className="flex items-center justify-center h-14 w-14 mb-6 bg-white/10 border border-white/20 rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
           {icon}
         </div>
-        <h4 className="text-2xl font-bold text-white mb-3">{title}</h4>
-        <p className="text-gray-400 leading-relaxed">{description}</p>
+        <h4 className="text-xl font-bold text-white mb-3">{title}</h4>
+        <p className="text-sm text-gray-400 leading-relaxed">{description}</p>
       </div>
     </div>
   );

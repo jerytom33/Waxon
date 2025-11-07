@@ -1,105 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Waxon | Innovative IT Solutions</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      @keyframes aurora {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-      }
-      @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background-color: #000000;
-        color: #e5e7eb;
-        cursor: none;
-        overflow-x: hidden;
-      }
-      body, .cursor-pointer {
-        cursor: none;
-      }
-      .cursor {
-        position: fixed;
-        left: 0;
-        top: 0;
-        pointer-events: none;
-        z-index: 9999;
-      }
-      .cursor--small {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: white;
-        transition: transform 0.1s ease-out;
-      }
-      .cursor--large {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        border: 1px solid white;
-        transition: transform 0.2s ease-out, opacity 0.2s;
-      }
-
-      .aurora-background {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-image: radial-gradient(ellipse at 20% 20%, rgba(120, 81, 169, 0.3) 0%, rgba(0,0,0,0) 40%),
-                          radial-gradient(ellipse at 80% 30%, rgba(192, 38, 211, 0.3) 0%, rgba(0,0,0,0) 40%),
-                          radial-gradient(ellipse at 50% 80%, rgba(139, 92, 246, 0.3) 0%, rgba(0,0,0,0) 40%);
-        animation: aurora 15s ease-in-out infinite;
-        z-index: 1;
-      }
-      .grid-pattern {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-                          linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-        background-size: 3rem 3rem;
-        z-index: 2;
-        mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 40%, transparent 110%);
-      }
-
-      .animate-fade-in {
-        animation: fadeIn 1s ease-out forwards;
-      }
-      .animate-fade-in-up {
-        animation: fadeInUp 0.8s ease-out forwards;
-        opacity: 0;
-      }
-    </style>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waxon IT Solutions Portal</title>
+  
+  <!-- Import map for React dependencies -->
   <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0"
+  {
+    "imports": {
+      "react": "https://aistudiocdn.com/react@^19.2.0",
+      "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+      "react/": "https://aistudiocdn.com/react@^19.2.0/",
+      "react-intersection-observer": "https://aistudiocdn.com/react-intersection-observer@^9.13.0"
+    }
   }
-}
-</script>
+  </script>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Global Styles for Animations & Custom Cursor -->
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      cursor: none; /* Hide default cursor for custom one */
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+    }
+    .cursor--large {
+      width: 30px;
+      height: 30px;
+      border: 1px solid white;
+      border-radius: 50%;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .cursor--small {
+      width: 6px;
+      height: 6px;
+      background-color: white;
+      border-radius: 50%;
+      position: fixed; /* Use fixed to detach from the flow of other cursor div */
+      transform-origin: center center;
+      transition: transform 0.1s ease-out;
+    }
+    
+    /* Animations */
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      animation: fade-in 1s ease-out forwards;
+    }
+
+    .animate-fade-in-up {
+      /* The initial opacity is now handled by the AnimateOnScroll component */
+      animation: fade-in-up 0.8s ease-out forwards;
+    }
+
+    /* Stats Carousel */
+    .stats-container {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+        mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+    }
+
+    .stats-scroller {
+        display: flex;
+        width: max-content;
+        animation: scroll-left-to-right 30s linear infinite;
+    }
+
+    .stats-scroller:hover {
+        animation-play-state: paused;
+    }
+
+    @keyframes scroll-left-to-right {
+        from {
+            transform: translateX(-50%);
+        }
+        to {
+            transform: translateX(0);
+        }
+    }
+  </style>
 </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-  </body>
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+  <script type="module" src="./index.tsx"></script>
+</body>
 </html>

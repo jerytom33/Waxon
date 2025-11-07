@@ -3,12 +3,25 @@ import { Service } from '../types';
 
 const ServiceCard: React.FC<Service> = ({ icon, title, description }) => {
   return (
-    <div className="relative bg-[#0a0a0a] p-8 rounded-2xl border border-white/10 group overflow-hidden cursor-pointer">
-      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-purple-600/20 via-fuchsia-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      
-      {/* Spotlight effect */}
-      <div className="absolute inset-0 group-hover:bg-[radial-gradient(ellipse_40%_40%_at_50%_0%,rgba(192,38,211,0.15),rgba(255,255,255,0))]"></div>
-
+    <div className="
+      relative 
+      bg-[#0e0e10] 
+      p-8 
+      rounded-2xl 
+      border 
+      border-white/10 
+      group 
+      cursor-pointer 
+      transition-all 
+      duration-300 
+      ease-in-out
+      shadow-lg 
+      shadow-black/40 
+      hover:scale-[0.98] 
+      hover:bg-[#0a0a0a]
+      hover:shadow-[inset_5px_5px_10px_#060606,inset_-5px_-5px_10px_#1a1a1e]
+      hover:border-transparent
+    ">
       <div className="relative z-10">
         <div className="flex items-center justify-center h-14 w-14 mb-6 bg-white/10 border border-white/20 rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
           {icon}

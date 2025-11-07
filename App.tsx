@@ -7,24 +7,24 @@ import Pricing from './components/Pricing';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Cursor from './components/Cursor';
+import StellarBackground from './components/StellarBackground';
 
 const App: React.FC = () => {
   return (
-    <div className="bg-black text-gray-200 font-sans antialiased overflow-x-hidden">
+    <div className="bg-black text-white font-sans overflow-x-hidden selection:bg-purple-500/30">
       <Cursor />
-      <div className="aurora-background"></div>
-      <div className="grid-pattern"></div>
-      <div className="relative z-10">
-        <Header />
-        <main>
+      <Header />
+      <main>
+        <div className="relative">
+          <StellarBackground />
           <Hero />
-          <Stats />
-          <Services />
-          <Pricing />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
+        </div>
+        <Stats />
+        <Services />
+        <Pricing />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 };
